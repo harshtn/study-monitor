@@ -182,8 +182,7 @@ The app will run at **http://localhost:3000** (frontend) proxied to **http://loc
 2. Get your connection string
 3. Update `.env`:
 ```
-MONGO_URI=mongodb+srv://username:password@cluster0.xxxxx.mongodb.net/study-monitor
-```
+
 
 ---
 
