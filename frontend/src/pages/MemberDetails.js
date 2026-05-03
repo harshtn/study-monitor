@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import axios from 'axios';
+import { API_BASE_URL, BACKEND_BASE_URL } from '../utils/api';
 
 const MemberDetails = () => {
   const { id } = useParams();
@@ -13,7 +14,7 @@ const MemberDetails = () => {
   useEffect(() => {
     const fetchMember = async () => {
       try {
-        const response = await axios.get(`http://localhost:5000/api/members/${id}`);
+        const response = await axios.get(`${API_BASE_URL}/members/${id}`);
         setMember(response.data);
         setLoading(false);
       } catch (err) {
@@ -31,7 +32,7 @@ const MemberDetails = () => {
       return;
     }
     try {
-      await axios.delete(`http://localhost:5000/api/members/${id}`);
+      await axios.delete(`${API_BASE_URL}/members/${id}`);
       navigate('/members');
     } catch (err) {
       console.error(err);
@@ -75,7 +76,7 @@ const MemberDetails = () => {
         <div style={{ width: '100%', height: '350px', backgroundColor: '#e2e8f0' }}>
           {member.image ? (
             <img 
-              src={`http://localhost:5000/uploads/${member.image}`} 
+              src={`${BACKEND_BASE_URL}/uploads/${member.image}`} 
               alt={member.name}
               style={{ width: '100%', height: '100%', objectFit: 'cover' }}
               onError={(e)=>{ e.target.onerror = null; e.target.src="https://via.placeholder.com/800x350?text=No+Image" }}

@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import axios from 'axios';
 import { useNavigate, useParams, Link } from 'react-router-dom';
 import '../index.css';
+import { API_BASE_URL } from '../utils/api';
 
 const EditMember = () => {
   const { id } = useParams();
@@ -25,7 +26,7 @@ const EditMember = () => {
   useEffect(() => {
     const fetchMember = async () => {
       try {
-        const response = await axios.get(`http://localhost:5000/api/members/${id}`);
+        const response = await axios.get(`${API_BASE_URL}/members/${id}`);
         setFormData({
           name: response.data.name || '',
           rollNumber: response.data.rollNumber || '',
@@ -67,7 +68,7 @@ const EditMember = () => {
         data.append('image', image);
       }
 
-      await axios.put(`http://localhost:5000/api/members/${id}`, data, {
+      await axios.put(`${API_BASE_URL}/members/${id}`, data, {
         headers: {
           'Content-Type': 'multipart/form-data',
         },

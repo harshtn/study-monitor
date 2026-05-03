@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import axios from 'axios';
+import { API_BASE_URL, BACKEND_BASE_URL } from '../utils/api';
 
 const ViewMembers = () => {
   const [members, setMembers] = useState([]);
@@ -9,7 +10,7 @@ const ViewMembers = () => {
   useEffect(() => {
     const fetchMembers = async () => {
       try {
-        const response = await axios.get('http://localhost:5000/api/members');
+        const response = await axios.get(`${API_BASE_URL}/members`);
         setMembers(response.data);
       } catch (err) {
         console.error(err);
@@ -42,7 +43,7 @@ const ViewMembers = () => {
             <div style={{ height: '200px', width: '100%', backgroundColor: '#f0f0f0' }}>
               {member.image ? (
                 <img 
-                  src={`http://localhost:5000/uploads/${member.image}`} 
+                  src={`${BACKEND_BASE_URL}/uploads/${member.image}`} 
                   alt={member.name}
                   style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                   onError={(e)=>{ e.target.onerror = null; e.target.src="https://via.placeholder.com/300?text=No+Image" }}

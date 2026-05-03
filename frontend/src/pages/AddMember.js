@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import axios from 'axios';
 import { useNavigate } from 'react-router-dom';
+import { API_BASE_URL } from '../utils/api';
 
 const AddMember = () => {
   const navigate = useNavigate();
@@ -37,7 +38,7 @@ const AddMember = () => {
         data.append('image', image);
       }
 
-      await axios.post('http://localhost:5000/api/members', data, {
+      await axios.post(`${API_BASE_URL}/members`, data, {
         headers: { 'Content-Type': 'multipart/form-data' }
       });
       navigate('/members');
